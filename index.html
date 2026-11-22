@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saurabh Sharad — Backend and GenAI Engineer</title>
+<meta name="description" content="Saurabh Sharad: IT student at Manipal Institute of Technology building backend systems, REST APIs and LLM-powered applications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f1e7; --bg-2:#efe7d8; --ink:#2b2420; --ink-2:#5e5148; --ink-3:#8a7a6c;
+  --rule:#ddd0b9; --accent:#b4532a; --accent-soft:#f1dccd;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  --max:1040px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121212; --bg-2:#1a1a19; --ink:#ede8e0; --ink-2:#b3ada4; --ink-3:#7f7a73;
+    --rule:#2a2927; --accent:#e3a07c; --accent-soft:#4a3428;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121212; --bg-2:#1a1a19; --ink:#ede8e0; --ink-2:#b3ada4; --ink-3:#7f7a73;
+  --rule:#2a2927; --accent:#e3a07c; --accent-soft:#4a3428;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:99}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--serif);font-weight:600;font-size:19px;text-decoration:none}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px}
+nav a{text-decoration:none;color:var(--ink-2)}
+nav a:hover{color:var(--accent)}
+.theme-btn{background:none;border:1px solid var(--rule);color:var(--ink-2);border-radius:99px;width:34px;height:34px;cursor:pointer;margin-left:20px;font-size:15px}
+.nav-right{display:flex;align-items:center}
+
+/* hero */
+.hero{padding:110px 0 90px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:#5f9e5a;box-shadow:0 0 0 4px color-mix(in srgb,#5f9e5a 22%,transparent)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6.4vw,72px);line-height:1.06;letter-spacing:-.02em;max-width:880px}
+.hero h1 em{color:var(--accent)}
+.hero p.lede{font-size:19px;color:var(--ink-2);max-width:600px;margin:26px 0 36px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-size:15px;font-weight:500;text-decoration:none;border:1px solid var(--ink);transition:.2s}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.socials{display:flex;gap:18px;margin-top:40px;font-size:14px;color:var(--ink-3)}
+.socials a{text-decoration:none;border-bottom:1px solid var(--rule)}
+.socials a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* sections */
+section{padding:90px 0;border-top:1px solid var(--rule)}
+.sec-head{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;margin-bottom:48px}
+.sec-num{font-family:var(--serif);font-size:15px;color:var(--accent)}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-.01em}
+.sec-head p{color:var(--ink-2);margin-top:12px;max-width:560px}
+.body-col{margin-left:232px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:56px}
+.about-text p{font-size:18px;color:var(--ink-2);margin-bottom:18px}
+.about-text p:first-child{font-family:var(--serif);font-size:23px;line-height:1.45;color:var(--ink)}
+.timeline{list-style:none;border-left:1px solid var(--rule);padding-left:24px}
+.timeline li{position:relative;padding-bottom:26px}
+.timeline li::before{content:"";position:absolute;left:-29px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--accent)}
+.timeline li:last-child::before{background:var(--accent)}
+.t-year{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.t-title{font-family:var(--serif);font-size:18px;margin-top:2px}
+.t-sub{font-size:14px;color:var(--ink-3)}
+
+/* experience */
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:30px 0;border-top:1px solid var(--rule)}
+.job:first-child{border-top:none;padding-top:0}
+.job-date{font-size:14px;color:var(--ink-3)}
+.job h3{font-family:var(--serif);font-weight:500;font-size:22px}
+.job .co{color:var(--accent);font-size:15px;margin-bottom:12px}
+.job ul{padding-left:18px;color:var(--ink-2)}
+.job li{margin-bottom:6px}
+
+/* projects */
+.project{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:40px 0;border-top:1px solid var(--rule)}
+.project:first-of-type{border-top:none;padding-top:0}
+.p-num{font-family:var(--serif);font-size:54px;line-height:1;color:var(--accent);font-weight:400}
+.p-cat{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.project h3{font-family:var(--serif);font-weight:500;font-size:clamp(24px,3vw,30px);line-height:1.2}
+.p-summary{font-size:17px;color:var(--ink-2);margin:10px 0 18px;max-width:640px}
+.p-detail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:20px}
+.p-detail h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:4px}
+.p-detail p{font-size:14px;color:var(--ink-2)}
+.p-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+.tags{font-size:13px;color:var(--ink-3)}
+.p-links a{font-size:14px;font-weight:500;text-decoration:none;border-bottom:1.5px solid var(--ink);margin-left:18px}
+.p-links a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.skills h3{font-family:var(--serif);font-weight:500;font-size:20px;margin-bottom:6px}
+.skills p{font-size:14px;color:var(--ink-3);margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:5px 12px;border:1px solid var(--rule);border-radius:999px;color:var(--ink-2);background:var(--bg-2)}
+
+/* certs */
+.certs{display:grid;grid-template-columns:1fr;gap:0}
+.cert{padding:20px 0;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px}
+.cert h3{font-family:var(--serif);font-weight:500;font-size:18px}
+.cert span{font-size:14px;color:var(--ink-3);white-space:nowrap}
+
+/* github */
+.gh{background:var(--bg-2);border:1px solid var(--rule);border-radius:16px;padding:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;color:var(--ink)}
+.stat span{font-size:13px;color:var(--ink-3)}
+.langbar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:6px 0 16px;background:var(--rule)}
+.langs{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:6px 20px;font-size:14px;color:var(--ink-2)}
+.langs i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+.gh-note{font-size:13px;color:var(--ink-3);margin-top:18px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.contact .big{font-family:var(--serif);font-size:clamp(30px,4.4vw,48px);line-height:1.1}
+.email-link{display:inline-block;margin-top:18px;font-family:var(--serif);font-size:clamp(18px,2vw,22px);color:var(--accent);text-decoration:none;border-bottom:1.5px solid var(--accent-soft);overflow-wrap:anywhere;max-width:100%}
+.email-link:hover{border-color:var(--accent)}
+.contact-list{list-style:none;margin-top:28px}
+.contact-list li{padding:12px 0;border-top:1px solid var(--rule);display:flex;justify-content:space-between;font-size:15px}
+.contact-list span{color:var(--ink-3)}
+form label{display:block;font-size:13px;color:var(--ink-3);margin-bottom:6px}
+form input,form textarea{width:100%;background:transparent;border:none;border-bottom:1px solid var(--rule);padding:8px 0 10px;font:inherit;color:var(--ink);margin-bottom:24px;outline:none}
+form input:focus,form textarea:focus{border-color:var(--accent)}
+form textarea{min-height:110px;resize:vertical}
+form button{cursor:pointer}
+.form-err{color:#b3261e;font-size:13px;min-height:18px;margin-top:-14px;margin-bottom:10px}
+
+footer{border-top:1px solid var(--rule);padding:30px 0 50px;font-size:13px;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:860px){
+  nav ul{display:none}
+  .sec-head,.job,.project{grid-template-columns:1fr;gap:10px}
+  .body-col{margin-left:0}
+  .about-grid,.contact,.gh{grid-template-columns:1fr;gap:40px}
+  .skills{grid-template-columns:1fr}
+  .certs{grid-template-columns:1fr}
+  .p-detail{grid-template-columns:1fr}
+  .p-num{font-size:36px}
+  .hero{padding:70px 0 60px}
+  section{padding:64px 0}
+  .gh{padding:24px}
+}
+@media print{header.nav,.theme-btn,form,.gh{display:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">Saurabh Sharad<span>.</span></a>
+    <div class="nav-right">
+      <nav aria-label="Main"><ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul></nav>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="kicker reveal"><span class="dot"></span>Open to SDE roles · B.Tech IT, class of 2027 · Manipal</div>
+      <h1 class="reveal">I build backend systems and the LLM apps that run <em>on top</em> of them.</h1>
+      <p class="lede reveal">I'm Saurabh, an IT student at Manipal Institute of Technology. I work with Python, Java, FastAPI and Spring Boot, and I like turning large language models into dependable products. Most recently, a finalist at YC × Moss '26.</p>
+      <div class="cta reveal">
+        <a href="#projects" class="btn primary">See selected work →</a>
+        <a href="resume.pdf" class="btn ghost" download="Saurabh_Sharad_Resume.pdf">Download resume</a>
+      </div>
+      <div class="socials reveal">
+        <a href="https://github.com/saurabhsharad" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/saurabh-sharad-3056971aa" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://leetcode.com/u/xM3zQvxyd7" target="_blank" rel="noopener">LeetCode</a>
+        <a href="mailto:saurabhsharad10@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="sec-num">01 — About</div><div><h2>A short story so far</h2></div></div>
+      <div class="about-grid body-col">
+        <div class="about-text reveal">
+          <p>I like the layer where an LLM stops being a demo and starts being a system: with auth, logging, tests and a clear contract.</p>
+          <p>Most of what I build is backend work: REST APIs in FastAPI and Spring Boot, data in PostgreSQL and MySQL, and LLM features like RAG, grounded prompting and multi-provider routing on top.</p>
+          <p>I keep my fundamentals sharp too. I've solved 200+ LeetCode problems, and I'm comfortable with OOP, operating systems, networks and DBMS.</p>
+        </div>
+        <ol class="timeline reveal">
+          <li><div class="t-year">2023</div><div class="t-title">B.Tech in Information Technology</div><div class="t-sub">Manipal Institute of Technology</div></li>
+          <li><div class="t-year">2024</div><div class="t-title">AI/Software Engineering Intern</div><div class="t-sub">ClassMent · built an LLM career-guidance chatbot</div></li>
+          <li><div class="t-year">2026</div><div class="t-title">Finalist, YC × Moss '26</div><div class="t-sub">Zero Latency Builder Sprint · built Sentinel</div></li>
+          <li><div class="t-year">Now</div><div class="t-title">Looking for SDE roles</div><div class="t-sub">Backend and GenAI engineering</div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="sec-num">02 — Experience</div><div><h2>Where I've worked</h2></div></div>
+      <div>
+        <article class="job reveal">
+          <div class="job-date">May 2024 — Sep 2024</div>
+          <div>
+            <h3>AI/Software Engineering Intern</h3>
+            <div class="co">ClassMent</div>
+            <ul>
+              <li>Developed an AI-powered career guidance chatbot using Python, Streamlit and OpenAI GPT-4o-mini, with domain-specific prompt grounding.</li>
+              <li>Implemented session-based conversational memory and context-aware responses using Streamlit session state and conversation history.</li>
+              <li>Built an LLM-powered follow-up question generator that recommends relevant next queries and keeps users engaged.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="sec-num">03 — Projects</div><div><h2>Selected work</h2><p>Things I've designed, built and shipped. Each one links to its code.</p></div></div>
+
+      <article class="project reveal">
+        <div class="p-num">01</div>
+        <div>
+          <div class="p-cat">AI agent security · YC × Moss '26 finalist</div>
+          <h3>Sentinel</h3>
+          <p class="p-summary">Trajectory-governed authority for AI agents: don't trust the agent, don't block it, control its authority.</p>
+          <div class="p-detail">
+            <div><h4>Problem</h4><p>Agents rarely fail on one bad action. A chain of individually allowed steps can still leak data, and static permissions can't see it.</p></div>
+            <div><h4>Approach</h4><p>A non-bypassable proxy enforces a task-scoped capability ceiling. Each tool call is compared to attack and safe precedents using Moss retrieval.</p></div>
+            <div><h4>Result</h4><p>Narrows only the risky authority, such as stripping PII from an approved request, so the legitimate task still finishes.</p></div>
+          </div>
+          <div class="p-foot">
+            <div class="tags">Python · FastAPI · Moss · Docker</div>
+            <div class="p-links"><a href="https://github.com/saurabhsharad/sentinel" target="_blank" rel="noopener">Code</a><a href="https://sentinel-zrri.onrender.com" target="_blank" rel="noopener">Live app</a><a href="https://youtu.be/v5xE2jWmj6Q" target="_blank" rel="noopener">Demo video</a></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="p-num">02</div>
+        <div>
+          <div class="p-cat">LLM infrastructure</div>
+          <h3>LLM Gateway</h3>
+          <p class="p-summary">One API in front of multiple LLM providers, with the auth, logging and monitoring a real product needs.</p>
+          <div class="p-detail">
+            <div><h4>Problem</h4><p>Every provider has its own SDK, request format and errors, which makes switching models painful.</p></div>
+            <div><h4>Approach</h4><p>A FastAPI gateway with provider abstraction and a model registry for Gemini and Groq. Adds API-key auth, PostgreSQL persistence and token and latency tracking.</p></div>
+            <div><h4>Result</h4><p>Standardized REST APIs, a React/Vite frontend with live model discovery, and 74 automated backend tests.</p></div>
+          </div>
+          <div class="p-foot">
+            <div class="tags">Python · FastAPI · PostgreSQL · React · Docker</div>
+            <div class="p-links"><a href="https://github.com/saurabhsharad/llm-gateway" target="_blank" rel="noopener">Code</a></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="p-num">03</div>
+        <div>
+          <div class="p-cat">Full-stack · RAG</div>
+          <h3>DSA Spaced Repetition Tool</h3>
+          <p class="p-summary">Anki for DSA: a learning platform that schedules problem reviews and gives hints without spoiling the answer.</p>
+          <div class="p-detail">
+            <div><h4>Problem</h4><p>You solve a problem once and forget the pattern two weeks later.</p></div>
+            <div><h4>Approach</h4><p>A difficulty-aware spaced repetition algorithm with progressive intervals and automatic reset for missed reviews.</p></div>
+            <div><h4>Result</h4><p>RAG with the Gemini API and custom JPQL retrieval produces Socratic hints grounded in the problem.</p></div>
+          </div>
+          <div class="p-foot">
+            <div class="tags">Java · Spring Boot · MySQL · JPA/Hibernate · Thymeleaf</div>
+            <div class="p-links"><a href="https://github.com/saurabhsharad/Dsa-Spaced-Repetition-Tool" target="_blank" rel="noopener">Code</a></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="p-num">04</div>
+        <div>
+          <div class="p-cat">Data science · Explainable ML</div>
+          <h3>Financial Analysis of Indian Cities</h3>
+          <p class="p-summary">A five-phase ML pipeline that groups Indian cities by financial vulnerability and explains what drives each grouping.</p>
+          <div class="p-detail">
+            <div><h4>Problem</h4><p>Cost of living and financial stress vary widely across city tiers, but there's no simple way to see which cities are at risk, or why.</p></div>
+            <div><h4>Approach</h4><p>EDA and feature engineering, then K-Means groups cities as Stable, At Risk or Vulnerable. XGBoost and Random Forest classify them, and SHAP explains each prediction.</p></div>
+            <div><h4>Result</h4><p>I found and fixed a data-leakage bug by splitting before any fitting. ANOVA tests then confirmed significant expense disparities across city tiers.</p></div>
+          </div>
+          <div class="p-foot">
+            <div class="tags">Python · scikit-learn · XGBoost · SHAP · Pandas · Flask · React</div>
+            <div class="p-links"><a href="https://github.com/saurabhsharad/Financial-analysis-of-different-cities" target="_blank" rel="noopener">Code</a></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="sec-num">04 — Skills</div><div><h2>What I work with</h2></div></div>
+      <div class="skills body-col">
+        <div class="reveal"><h3>Languages and backend</h3><p>APIs and services that hold up.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C++</span><span class="chip">SQL</span><span class="chip">JavaScript</span><span class="chip">FastAPI</span><span class="chip">Spring Boot</span><span class="chip">REST APIs</span><span class="chip">React.js</span><span class="chip">Thymeleaf</span></div></div>
+        <div class="reveal"><h3>AI and ML</h3><p>Building with models, not just calling them.</p>
+          <div class="chips"><span class="chip">LLMs</span><span class="chip">RAG</span><span class="chip">Prompt grounding</span><span class="chip">Gemini API</span><span class="chip">OpenAI API</span><span class="chip">Groq</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">SHAP</span><span class="chip">Pandas</span></div></div>
+        <div class="reveal"><h3>Data, tools and CS</h3><p>The foundations underneath.</p>
+          <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">JPA/Hibernate</span><span class="chip">Git</span><span class="chip">Postman</span><span class="chip">Docker</span><span class="chip">DSA</span><span class="chip">OOP</span><span class="chip">OS</span><span class="chip">Networks</span><span class="chip">DBMS</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="achievements">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="sec-num">05 — Recognition</div><div><h2>Achievements</h2></div></div>
+      <div class="certs body-col">
+        <div class="cert reveal"><h3>Finalist, YC × Moss '26: Zero Latency Builder Sprint</h3><span>2026</span></div>
+        <div class="cert reveal"><h3>Smart India Hackathon: top teams, internal college selection</h3><span>SIH</span></div>
+        <div class="cert reveal"><h3>200+ DSA problems solved</h3><span><a href="https://leetcode.com/u/xM3zQvxyd7" target="_blank" rel="noopener">LeetCode</a></span></div>      </div>
+    </div>
+  </section>
+
+  <!-- GITHUB -->
+  <section id="github">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="sec-num">06 — Building</div><div><h2>GitHub, in numbers</h2><p>Pulled live from the GitHub API.</p></div></div>
+      <div class="gh reveal">
+        <div class="stats">
+          <div class="stat"><b id="ghRepos">—</b><span>Public repos</span></div>
+          <div class="stat"><b>200+</b><span>LeetCode problems solved</span></div>
+          <div class="stat"><b>74</b><span>Automated tests in LLM Gateway</span></div>
+          <div class="stat"><b id="ghSince">—</b><span>On GitHub since</span></div>
+        </div>
+        <div>
+          <div style="font-size:13px;color:var(--ink-3)">Languages across public repos</div>
+          <div class="langbar" id="langBar"></div>
+          <ul class="langs" id="langList"><li>Loading…</li></ul>
+          <p class="gh-note"><a id="ghLink" href="https://github.com/saurabhsharad" target="_blank" rel="noopener">See everything on GitHub →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="sec-num">07 — Contact</div><div></div></div>
+      <div class="contact body-col">
+        <div class="reveal">
+          <p class="big">Hiring? Let's talk.</p>
+          <a class="email-link" href="mailto:saurabhsharad10@gmail.com">saurabhsharad10@gmail.com →</a>
+          <ul class="contact-list">
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/saurabh-sharad-3056971aa" target="_blank" rel="noopener">/in/saurabh-sharad</a></li>
+            <li><span>GitHub</span><a href="https://github.com/saurabhsharad" target="_blank" rel="noopener">@saurabhsharad</a></li>
+            <li><span>LeetCode</span><a href="https://leetcode.com/u/xM3zQvxyd7" target="_blank" rel="noopener">200+ solved</a></li>
+            <li><span>Location</span>Manipal, India</li>
+          </ul>
+        </div>
+        <form id="contactForm" class="reveal" novalidate>
+          <label for="f-name">Your name</label>
+          <input id="f-name" name="name" placeholder="Priya Sharma">
+          <label for="f-email">Your email</label>
+          <input id="f-email" name="email" type="email" placeholder="priya@company.com">
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" placeholder="We have an opening for…"></textarea>
+          <div class="form-err" id="formErr" role="alert"></div>
+          <button type="submit" class="btn primary">Send message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="yr"></span> Saurabh Sharad</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script>
+/* ---- Edit these ---- */
+const GITHUB_USERNAME = "saurabhsharad";
+const CONTACT_EMAIL = "saurabhsharad10@gmail.com";
+/* -------------------- */
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// theme toggle
+const root = document.documentElement, btn = document.getElementById('themeBtn');
+try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch(e){}
+btn.addEventListener('click', () => {
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try { localStorage.setItem('theme', root.dataset.theme); } catch(e){}
+});
+
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// contact form -> opens email draft
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, err = document.getElementById('formErr');
+  const name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
+  if (!name || !email || !msg) { err.textContent = 'Fill in all three fields first.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'That email doesn\'t look right.'; return; }
+  err.textContent = '';
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Hello from ' + name)}&body=${encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')')}`;
+});
+document.querySelectorAll('#contactForm input, #contactForm textarea').forEach(i => i.addEventListener('input', () => document.getElementById('formErr').textContent = ''));
+
+// GitHub stats
+const LANG_COLORS = ['#b4532a','#d99a6c','#6f8f6a','#5e7a99','#a88bb0','#c9b18a'];
+(async () => {
+  if (GITHUB_USERNAME === 'your-username') { document.getElementById('langList').innerHTML = '<li>Set GITHUB_USERNAME to load stats</li>'; return; }
+  document.getElementById('ghLink').href = `https://github.com/${GITHUB_USERNAME}`;
+  try {
+    const [u, repos] = await Promise.all([
+      fetch(`https://api.github.com/users/${GITHUB_USERNAME}`).then(r => r.json()),
+      fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`).then(r => r.json())
+    ]);
+    document.getElementById('ghRepos').textContent = u.public_repos ?? '—';
+    document.getElementById('ghSince').textContent = u.created_at ? new Date(u.created_at).getFullYear() : '—';
+    const own = Array.isArray(repos) ? repos.filter(r => !r.fork) : [];
+    const counts = {}; own.forEach(r => { if (r.language) counts[r.language] = (counts[r.language] || 0) + 1; });
+    const total = Object.values(counts).reduce((a, b) => a + b, 0);
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    document.getElementById('langBar').innerHTML = top.map(([l, c], i) => `<span style="width:${c / total * 100}%;background:${LANG_COLORS[i]}"></span>`).join('');
+    document.getElementById('langList').innerHTML = top.map(([l, c], i) => `<li><i style="background:${LANG_COLORS[i]}"></i>${l} <span style="color:var(--ink-3)">${Math.round(c / total * 100)}%</span></li>`).join('') || '<li>No public repos yet</li>';
+  } catch (e) { document.getElementById('langList').innerHTML = '<li>Couldn\'t reach GitHub right now</li>'; }
+})();
+</script>
+</body>
+</html>
