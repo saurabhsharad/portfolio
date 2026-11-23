@@ -59,6 +59,11 @@ nav a:hover{color:var(--accent)}
 .socials a{text-decoration:none;border-bottom:1px solid var(--rule)}
 .socials a:hover{color:var(--accent);border-color:var(--accent)}
 
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center}
+.portrait{position:relative;margin:0}
+.portrait::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1.5px solid var(--accent);border-radius:20px}
+.portrait img{position:relative;display:block;width:100%;height:auto;border-radius:20px;object-fit:cover}
+
 /* sections */
 section{padding:90px 0;border-top:1px solid var(--rule)}
 .sec-head{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;margin-bottom:48px}
@@ -151,6 +156,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
 /* responsive */
 @media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+  .portrait{order:-1;width:180px}
   nav ul{display:none}
   .sec-head,.job,.project{grid-template-columns:1fr;gap:10px}
   .body-col{margin-left:0}
@@ -188,7 +195,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <main id="top">
   <!-- HERO -->
   <div class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
       <div class="kicker reveal"><span class="dot"></span>Open to SDE roles · B.Tech IT, class of 2027 · Manipal</div>
       <h1 class="reveal">I build backend systems and the LLM apps that run <em>on top</em> of them.</h1>
       <p class="lede reveal">I'm Saurabh, an IT student at Manipal Institute of Technology. I work with Python, Java, FastAPI and Spring Boot, and I like turning large language models into dependable products. Most recently, a finalist at YC × Moss '26.</p>
@@ -202,6 +210,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
         <a href="https://leetcode.com/u/xM3zQvxyd7" target="_blank" rel="noopener">LeetCode</a>
         <a href="mailto:saurabhsharad10@gmail.com">Email</a>
       </div>
+      </div>
+      <figure class="portrait reveal">
+        <img src="assets/saurabh.jpg" alt="Portrait of Saurabh Sharad" width="800" height="1000">
+      </figure>
     </div>
   </div>
 
