@@ -1,27 +1,24 @@
 # Saurabh Sharad — Portfolio
 
-Personal portfolio: backend and GenAI engineer, B.Tech IT '27 at MIT Manipal.
+Backend and GenAI engineer, B.Tech IT '27 at MIT Manipal.
 
 **Live:** https://saurabhsharad.github.io/portfolio/
 
-Built with Next.js, TypeScript, Tailwind CSS and Motion, on the free
-[React Bits Pro portfolio template](https://github.com/DavidHDev/rbp-portfolio).
-It's exported as a static site and deployed to GitHub Pages by
-`.github/workflows/deploy.yml` on every push to `main`.
+A single hand-built `index.html`: plain HTML, CSS and vanilla JavaScript, with a
+WebGL ripple over the hero portrait. No build step and no frameworks. GitHub Pages
+serves the files in this repo directly from `main`.
 
-## Run locally
+## Editing content
 
-```bash
-npm install
-npm run dev
-```
+Open `index.html` and edit the config objects near the top of the `<script>`:
 
-## Where the content lives
+- `PERSONA`: name, role, email, location, links, resume
+- `PROJECTS`: the Selected Work rows and their case studies
+- `SERVICES`: the Capabilities rows
 
-- Hero: `components/hero/hero.tsx`
-- Projects: `components/projects/projects.tsx`
-- About page: `app/about/page.tsx` and `components/about/`
-- Contact: `components/contact/`
-- Resume and photos: `public/`
+Other files: `resume.pdf` (the download), `og.jpg` (link preview image).
 
-The previous single-page site is kept at the `v1-editorial` tag.
+## Earlier versions
+
+- `v2-nextjs`: the Next.js React Bits Pro template version
+- `v1-editorial`: the warm editorial single-page version
